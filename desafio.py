@@ -1,5 +1,8 @@
 # 1. O programa deve começar solicitando ao usuário que insira seu nome.
 print('=' * 15,'Início do programa', '=' * 15)
+CONSTANTE_KPI = 1000
+MINIMO_BONUS = 0
+MAXIMO_BONUS = 100
 pontuacao = [',', '.', '-', '=', '!', '@', '#', '$', '%', '&', '¨', '{', '}', '[', ']', '/', ':', ';', '?', '*', '+', 'º', 'ª', '°']
 
 while True:
@@ -44,7 +47,7 @@ while True:
 
         if bonus.count('.') > 1:
             raise ValueError('O bônus está com separadores decimais incorretos. Tente novamente...\n')
-        elif float(bonus) < 0 or float(bonus) > 100:
+        elif float(bonus) < MINIMO_BONUS or float(bonus) > MAXIMO_BONUS:
             raise ValueError('Não é permitido um bônus fora do intervalo especificado. Tente novamente...\n')
         elif not bonus.replace('.', '').isdigit():
             raise ValueError('O bônus inserido não é válido. Tente novamente...\n')
@@ -55,7 +58,7 @@ while True:
         break
 
 # 4. O cálculo do KPI do bônus de 2024 é de 1000 + salario * bônus
-kpi = 1000 + float(salario) * (float(bonus) / 100)
+kpi = CONSTANTE_KPI + float(salario) * (float(bonus) / 100)
 
 # 5. Finalmente, o programa deve imprimir uma mensagem no seguinte formato: "Olá [nome], o seu valor bônus foi de 5000".
 print('=' * 47)
